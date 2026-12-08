@@ -1,0 +1,79 @@
+@media (min-width: 1024px) {
+  .inorbit-camera-scrub .inorbit-hero-visual {
+    mask-image: none;
+  }
+
+  html:has(.inorbit-camera-scrub) #root {
+    margin-block-start: -42svh;
+    padding-block-start: 0;
+  }
+
+  html:has(.inorbit-camera-scrub) #vue-app .navbarBlock,
+  html:has(.inorbit-camera-scrub) body > .mall-location-trigger {
+    opacity: var(--divider-nav-opacity, 1);
+  }
+
+  html.divider-white #vue-app .navbarBlock,
+  html.divider-white body > .mall-location-trigger {
+    visibility: hidden;
+  }
+
+  #root[data-divider-reveal] .orbit-track {
+    background: var(--hero-next-surface);
+  }
+
+  #root[data-divider-reveal] .orbit-bridge {
+    opacity: var(--divider-entrance, 0);
+  }
+
+  #root[data-divider-pending],
+  #root[data-divider-pending] .orbit-track {
+    background: transparent;
+  }
+
+  #root[data-divider-sequence] :is(.orbit-bridge__intro-title, .orbit-bridge__intro-copy) {
+    animation: none;
+  }
+
+  #root[data-divider-reveal] :is(.orbit-bridge__arc, .orbit-bridge__static-cards) {
+    --entry-part: clamp(0, calc(var(--divider-entrance) * 1.5), 1);
+    opacity: var(--entry-part);
+  }
+
+  #root[data-divider-reveal] .orbit-bridge__intro-title ._headRow_194d4_187 {
+    --entry-part: clamp(0, calc((var(--divider-entrance) - 0.14) * 1.7), 1);
+    opacity: var(--entry-part);
+    translate: 0 calc(22px * (1 - var(--entry-part)));
+    clip-path: inset(calc(36% * (1 - var(--entry-part))) -5% -32%);
+  }
+
+  #root[data-divider-reveal] .orbit-bridge__intro-title ._headRow_194d4_187 + ._headRow_194d4_187 {
+    --entry-part: clamp(0, calc((var(--divider-entrance) - 0.24) * 1.7), 1);
+  }
+
+  #root[data-divider-reveal] .orbit-bridge__intro-copy {
+    opacity: clamp(0, calc((var(--divider-entrance) - 0.39) * 1.8), 1);
+  }
+
+  .inorbit-camera-scrub .inorbit-hero-visual::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        ellipse var(--divider-width, 64%) 120% at 50% var(--divider-centre, 221%),
+        var(--hero-next-surface) 73%,
+        color-mix(in srgb, var(--hero-next-surface) 90%, transparent) 81%,
+        color-mix(in srgb, var(--hero-next-surface) 58%, transparent) 88%,
+        color-mix(in srgb, var(--hero-next-surface) 18%, transparent) 95%,
+        transparent 100%
+      ),
+      linear-gradient(
+        to bottom,
+        transparent 76%,
+        color-mix(in srgb, var(--hero-next-surface) var(--divider-base, 0%), transparent) 94%
+      );
+  }
+}

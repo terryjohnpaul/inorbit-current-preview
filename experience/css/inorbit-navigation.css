@@ -1,0 +1,271 @@
+.inorbit-nav-identity {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 1.1vw, 16px);
+    min-width: 0;
+}
+
+.inorbit-nav-identity a {
+    flex: none;
+    margin: 0;
+}
+
+.inorbit-nav-logo {
+    position: relative;
+    display: block;
+    width: clamp(78px, 8vw, 116px);
+    aspect-ratio: 1260 / 349;
+    overflow: hidden;
+}
+
+/* The supplied lockup contains the mark above the tagline. */
+.inorbit-nav-logo img {
+    position: absolute;
+    top: -4.58%;
+    left: -1.83%;
+    width: 103.58%;
+    max-width: none;
+    height: auto;
+}
+
+.inorbit-choose-mall {
+    min-width: 0;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, currentColor 8%, transparent);
+    color: inherit;
+    cursor: pointer;
+}
+
+.inorbit-choose-mall:hover,
+.inorbit-choose-mall:focus-visible {
+    background: color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.inorbit-choose-mall > span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.inorbit-choose-mall [data-mall-name] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.inorbit-choose-mall svg {
+    flex: none;
+    width: 12px;
+    height: 12px;
+}
+
+@media (max-width: 639px) {
+    .inorbit-nav-identity {
+        gap: 6px;
+    }
+
+    .inorbit-choose-mall {
+        max-width: 38vw;
+        font-size: 12px;
+    }
+
+    .c-header .inorbit-choose-mall {
+        background: #292929;
+        color: white;
+    }
+}
+
+.inorbit-nav-card-description {
+    display: block;
+    margin-top: 0.3em;
+    font-size: var(--text-body-sm);
+    line-height: 1.25;
+}
+
+.inorbit-continuation .c-brands_item {
+    height: 100dvh;
+}
+
+.inorbit-continuation .c-brands_item-image {
+    --image-progress: clamp(0, var(--progress, 0.5), 1);
+    top: -10%;
+    height: 120%;
+    transform: translate3d(0, calc((var(--image-progress) - 0.5) * 60dvh), 0)
+        scale(calc(1 + var(--image-progress) * 0.1));
+}
+
+/* The first slide starts centered in the frame with no entrance scroll. */
+.inorbit-continuation .c-brands_item:first-of-type .c-brands_item-image {
+    --image-progress: clamp(0.5, calc(0.5 + var(--progress, 0) * 0.5), 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .inorbit-continuation .c-brands_item-image {
+        transform: none;
+    }
+}
+
+.inorbit-continuation .c-brands_item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.inorbit-continuation #sweaty-betty::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: auto 0 0;
+    height: clamp(160px, 32svh, 360px);
+    background: linear-gradient(to bottom,
+        rgb(255 255 255 / 0),
+        rgb(255 255 255 / 26%) 34%,
+        rgb(255 255 255 / 78%) 73%,
+        #fff);
+    pointer-events: none;
+}
+
+.inorbit-leasing {
+    display: none;
+}
+
+.inorbit-continuation .inorbit-leasing {
+    display: block;
+    padding: clamp(72px, 14svh, 144px) max(var(--spacing-gutter, 24px), 5vw);
+    background: #fff;
+    color: #171717;
+}
+
+.inorbit-leasing_inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    align-items: end;
+    gap: clamp(28px, 6vw, 96px);
+    max-width: 1280px;
+    margin-inline: auto;
+}
+
+.inorbit-leasing_label {
+    margin: 0 0 1rem;
+    font: 400 0.8rem/1.4 var(--font-mono);
+    text-transform: uppercase;
+}
+
+.inorbit-leasing h2 {
+    margin: 0;
+    font: 300 clamp(2.75rem, 6vw, 6.5rem)/0.98 "PP Pangaia", Georgia, serif;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+}
+
+.inorbit-leasing_details p {
+    max-width: 40ch;
+    margin: 0 0 1.5rem;
+    font-size: clamp(1rem, 1.3vw, 1.2rem);
+    line-height: 1.5;
+}
+
+.inorbit-leasing_details a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem 1.15rem;
+    border-radius: 999px;
+    background: #171717;
+    color: #fff;
+}
+
+.inorbit-leasing_details a:hover {
+    background: #393939;
+}
+
+.inorbit-leasing_details a:focus-visible {
+    outline: 2px solid #171717;
+    outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+    .inorbit-leasing_inner {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-aspect-ratio: 1/1) {
+    #saucony .c-brands_item-image img {
+        object-position: 49% center;
+    }
+
+    #merrell .c-brands_item-image img,
+    #wolverine .c-brands_item-image img,
+    #sweaty-betty .c-brands_item-image img {
+        object-position: 67% center;
+    }
+}
+
+.inorbit-continuation:not(.has-scrolled) .c-header {
+    color: white;
+}
+
+.inorbit-mobile-experience-link {
+    display: block;
+    padding: 0.6rem 0;
+}
+
+.inorbit-mall-picker {
+    position: fixed;
+    inset: 0;
+    width: min(26rem, calc(100% - 2rem));
+    margin: auto;
+    padding: 1.5rem;
+    border: 1px solid rgb(255 255 255 / 20%);
+    border-radius: var(--radius-lg);
+    background: #272727;
+    color: white;
+}
+
+.inorbit-mall-picker::backdrop {
+    background: rgb(0 0 0 / 45%);
+}
+
+.inorbit-mall-picker h2 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.inorbit-mall-picker select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid rgb(255 255 255 / 30%);
+    border-radius: 8px;
+    background: #272727;
+    color: white;
+}
+
+.inorbit-mall-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.inorbit-mall-actions button {
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+    background: rgb(255 255 255 / 12%);
+}
+
+.inorbit-mall-actions button[value="confirm"] {
+    background: white;
+    color: #272727;
+}
+
+.inorbit-footer-header {
+    justify-content: flex-end;
+}
+
+.inorbit-footer-wordmark {
+    font: 300 clamp(4rem, 16vw, 14rem)/1 "PP Pangaia", Georgia, serif;
+    letter-spacing: -0.05em;
+}

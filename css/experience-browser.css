@@ -1,0 +1,225 @@
+.experience-deck {
+  pointer-events: none;
+}
+.experience-deck canvas {
+  pointer-events: auto;
+  touch-action: pan-y;
+}
+.experience-browser {
+  position: absolute;
+  z-index: 4;
+  bottom: max(26px, env(safe-area-inset-bottom));
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.experience-browser__categories,
+.experience-browser__detail {
+  border: 1px solid #ffffff35;
+  background: #151515f5;
+  color: #fff;
+}
+.experience-browser__categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 24px;
+  padding: 4px;
+}
+.experience-browser button {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  border: 0;
+  border-radius: 20px;
+  padding: 0 11px;
+  font: inherit;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+}
+.experience-browser button:hover {
+  background: #ffffff18;
+}
+.experience-browser button:focus-visible {
+  outline: 2px solid #ffcdff;
+  outline-offset: 2px;
+}
+.experience-browser button[aria-pressed="true"] {
+  background: #ffcdff;
+  color: #131013;
+}
+.experience-browser__detail {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  width: min(440px, 100%);
+  border-radius: 20px;
+  padding: 7px;
+}
+.experience-browser__detail button {
+  font-size: 24px;
+  min-width: 40px;
+}
+.experience-browser__copy {
+  padding: 3px 7px;
+}
+.experience-browser__copy p {
+  margin: 3px 0 0;
+  color: #ddd;
+  line-height: 1.35;
+}
+@media (max-width: 1050px) and (pointer: coarse) {
+  .experience-browser {
+    bottom: calc(83px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 410px) {
+  .experience-browser__categories button {
+    padding-inline: 8px;
+  }
+}
+.experience-deck__fallback-card {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  width: min(205px, 65vw);
+  min-height: 225px;
+  border-radius: 14px;
+  padding: 16px;
+  background: #efefef;
+  color: #111;
+}
+.experience-deck__fallback-card img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.experience-deck__fallback-card span {
+  font-size: 13px;
+  color: #575757;
+}
+.experience-deck__fallback-card strong {
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.experience-browser:has(.ask-inorbit[data-expanded="true"]) .experience-browser__detail {
+  display: none;
+}
+.ask-inorbit {
+  display: grid;
+  gap: 6px;
+  width: clamp(290px, 40vw, 480px);
+  max-width: 100%;
+}
+.ask-inorbit__form,
+.ask-inorbit__panel {
+  border: 1px solid #ffffff35;
+  background: #151515fa;
+  color: #fff;
+}
+.ask-inorbit__form {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px;
+  padding: 4px;
+  border-radius: 25px;
+}
+.ask-inorbit__form input {
+  min-width: 0;
+  width: 100%;
+  height: 40px;
+  padding: 0 5px;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+}
+.ask-inorbit__form input::placeholder {
+  color: #c9c9c9;
+}
+.ask-inorbit__form input:focus-visible {
+  outline: 1px solid #ffcdff;
+}
+.ask-inorbit .ask-inorbit__toggle {
+  background: #fff1;
+  color: #ffcdff;
+  white-space: nowrap;
+}
+.ask-inorbit button[type="submit"]:not(:disabled) {
+  background: #ffcdff;
+  color: #130f13;
+}
+.ask-inorbit button:disabled {
+  color: #aaa;
+  cursor: default;
+}
+.ask-inorbit__panel {
+  order: -1;
+  max-height: min(235px, 34svh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 18px;
+  padding: 9px 10px;
+}
+.ask-inorbit__panel[hidden] {
+  display: none;
+}
+.ask-inorbit__message {
+  margin: 0 0 7px;
+  color: #eee;
+  line-height: 1.35;
+}
+.ask-inorbit__prompts,
+.ask-inorbit__results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ask-inorbit__prompts button {
+  border: 1px solid #ffffff35;
+}
+.ask-inorbit__results .ask-inorbit__result {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 125px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  text-align: left;
+  background: #ffffff13;
+  line-height: 1.25;
+}
+.ask-inorbit__results span {
+  color: #dedede;
+  margin-top: 3px;
+}
+.ask-inorbit__mall-link {
+  color: #ffcdff;
+  text-decoration: underline;
+}
+@media (max-width: 500px) {
+  .ask-inorbit {
+    width: min(360px, calc(100vw - 24px));
+  }
+  .ask-inorbit__form input {
+    padding-inline: 2px;
+  }
+  .ask-inorbit__results .ask-inorbit__result {
+    flex-basis: 100px;
+  }
+}

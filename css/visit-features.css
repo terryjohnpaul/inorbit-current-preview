@@ -1,0 +1,317 @@
+inorbit-visit-features {
+  display: block;
+  --visit-gutter: clamp(22px, 6vw, 96px);
+  color: #202a24;
+  background: var(--visit-entry-color, #eeeadd);
+  font: 400 15px/1.5 Switzer, system-ui, sans-serif;
+}
+.visit-features__bar,
+.visit-feature {
+  padding-inline: var(--visit-gutter);
+}
+.visit-features__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block: 20px;
+}
+.visit-features__bar h2 {
+  margin: 0;
+  font-size: clamp(13px, 1.35vw, 17px);
+  font-weight: 500;
+}
+.visit-features__bar nav {
+  display: flex;
+  gap: 5px;
+}
+.visit-features__bar nav[hidden] { display: none; }
+.visit-features__bar button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #344b4030;
+  border-radius: 50%;
+  color: #26382e;
+  background: #fff9;
+  cursor: pointer;
+}
+.visit-features__bar button[aria-current="step"] {
+  border-color: #2d473b;
+  color: #fff;
+  background: #2d473b;
+}
+.visit-features__bar button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+.visit-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  align-content: center;
+  align-items: center;
+  gap: clamp(24px, 8vw, 140px);
+  padding-block: clamp(40px, 10svh, 96px);
+  background: var(--visit-entry-color, #eeeadd);
+}
+.visit-feature--plan { background: #e8eee4; }
+.visit-feature--map { background: #e7edf0; }
+.visit-feature--rewards { background: #efe6e7; }
+.visit-feature__copy h3 {
+  margin: 0;
+  color: #22382d;
+  font: 300 clamp(40px, min(7.2vw, 15svh), 112px)/.91 "PP Pangaia", Georgia, serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.visit-feature__copy p {
+  max-width: 36ch;
+  margin: clamp(12px, 3svh, 25px) 0 0;
+  color: #3d5045;
+  font-size: clamp(14px, 1.55vw, 19px);
+  text-wrap: pretty;
+}
+.visit-widget {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  width: min(100%, 520px);
+  min-width: 0;
+  padding: clamp(14px, 2.4vw, 28px);
+  border: 1px solid #3b514128;
+  border-radius: 24px;
+  background: #ffffffb3;
+  box-shadow: 0 12px 36px #2632290d;
+}
+.visit-widget a { color: #27533f; text-underline-offset: 3px; }
+.visit-widget__note { color: #49594e; font-size: 13px; }
+.visit-widget__note:empty { display: none; }
+.visit-widget__tabs,
+.visit-widget__form {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+}
+.visit-widget__tabs { flex-wrap: wrap; }
+.visit-widget button,
+.visit-widget__action {
+  min-height: 36px;
+  padding: 6px 13px;
+  border: 1px solid #2c4c3b36;
+  border-radius: 999px;
+  background: #fff8;
+  color: #20382c;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.visit-widget button[aria-pressed="true"],
+.visit-widget .visit-widget__action {
+  background: #29493a;
+  color: white;
+}
+.visit-widget .visit-widget__action {
+  justify-self: start;
+  width: fit-content;
+  min-height: 40px;
+  padding: 8px 15px;
+  text-decoration: none;
+}
+.visit-widget .visit-widget__action:disabled { opacity: .5; cursor: default; }
+.visit-widget__form label { flex: 1; min-width: 0; font-size: 13px; }
+.visit-widget input:not([type="checkbox"]),
+.visit-widget select {
+  min-width: 0;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 9px;
+  border: 1px solid #2c4c3b48;
+  border-radius: 9px;
+  background: #fff;
+  color: #20382c;
+  font: inherit;
+}
+.visit-widget input[type="checkbox"] { accent-color: #29493a; }
+.visit-widget select { margin-top: 3px; }
+.visit-widget__list {
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  margin: 0;
+}
+.visit-widget__list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px 10px;
+  border-top: 1px solid #304b3928;
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+.visit-widget__list li span { color: #405348; font-size: 13px; }
+.visit-widget__list[data-plan-list] { max-height: 125px; overflow: auto; }
+.visit-widget__list[data-plan-list] button { min-height: 28px; font-size: 12px; }
+.visit-widget__check { display: flex; gap: 7px; align-items: center; font-size: 14px; }
+.visit-widget__map {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #e5eaed;
+}
+.visit-widget__map span {
+  position: relative;
+  display: grid;
+  min-height: 25px;
+  padding: 3px;
+  place-content: center;
+  border: 1px solid #3a55491c;
+  border-radius: 6px;
+  color: #264034;
+  background: #fff8;
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.15;
+}
+.visit-widget__map-leg {
+  position: absolute;
+  border-top: 2px dashed #447358;
+  transform-origin: left center;
+}
+.visit-widget__map span[data-on-route] { background: #d0e4d8; border-color: #447358; font-weight: 600; }
+.visit-widget__route { font-size: 13px; color: #2c4c3b; }
+.visit-widget--rewards img {
+  width: 100%;
+  max-height: min(29svh, 260px);
+  border-radius: 14px;
+  object-fit: cover;
+  object-position: center 58%;
+}
+.visit-widget--rewards p { margin: 0 0 12px; }
+.visit-features__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+inorbit-visit-features[data-horizontal] { height: calc(100svh + var(--visit-travel, 284svh)); }
+[data-horizontal] .visit-features__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+[data-horizontal] .visit-features__bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+}
+[data-horizontal] .visit-features__track {
+  position: relative;
+  display: flex;
+  width: max-content;
+  height: 100%;
+}
+[data-horizontal] .visit-feature__copy,
+[data-horizontal] .visit-widget {
+  position: relative;
+  z-index: 2;
+}
+[data-horizontal] .visit-feature {
+  flex: 0 0 var(--visit-width, 100vw);
+  width: var(--visit-width, 100vw);
+  padding-top: 74px;
+  padding-bottom: calc(var(--prompt-offset) + var(--prompt-height) + 16px);
+}
+[data-horizontal] .visit-widget {
+  max-height: calc(100svh - var(--prompt-offset) - var(--prompt-height) - 90px);
+  overflow: auto;
+}
+@media (max-width: 760px) {
+  .visit-feature { grid-template-columns: 1fr; gap: 16px; justify-items: start; }
+  .visit-feature__copy h3 { font-size: clamp(37px, 10vw, 56px); }
+  .visit-feature__copy p { margin-top: 8px; }
+  .visit-features__bar { padding-block: 12px; }
+  .visit-features__bar { gap: 8px; }
+  .visit-features__bar nav { gap: 4px; }
+  .visit-features__bar button { width: 28px; height: 28px; }
+  [data-horizontal] .visit-feature { padding-top: 57px; }
+  [data-horizontal] .visit-widget {
+    max-height: min(55svh, calc(100svh - var(--prompt-offset) - var(--prompt-height) - 190px));
+  }
+}
+@media (max-height: 485px) and (min-width: 761px) {
+  [data-horizontal] .visit-feature { padding-top: 64px; }
+  [data-horizontal] .visit-widget { gap: 6px; }
+}
+
+.visit-feature__action {
+  position: relative;
+  z-index: 2;
+  justify-self: start;
+  min-height: 44px;
+  border-color: #29493a;
+  background: #29493a;
+  color: #fff;
+}
+
+.visit-feature-dialog {
+  width: min(520px, calc(100% - 32px));
+  max-height: min(85dvh, calc(100% - 32px));
+  margin: auto;
+  padding: clamp(16px, 4vw, 28px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #3b514128;
+  border-radius: 24px;
+  background: #f9f9f5;
+  color: #202a24;
+}
+
+.visit-feature-dialog::backdrop {
+  background: #161f1ac0;
+}
+
+.visit-feature-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.visit-feature-dialog__header h4 {
+  margin: 0;
+  font: 300 clamp(24px, 4vw, 34px)/1.05 "PP Pangaia", Georgia, serif;
+}
+
+.visit-feature-dialog__header button {
+  min-height: 44px;
+  padding: 6px 13px;
+  border: 1px solid #2c4c3b36;
+  border-radius: 999px;
+  background: #fff;
+  color: #20382c;
+  cursor: pointer;
+}
+
+.visit-feature-dialog .visit-widget {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.visit-feature-dialog :is(button, input, select):focus-visible,
+.visit-feature__action:focus-visible {
+  outline: 2px solid #447358;
+  outline-offset: 2px;
+}

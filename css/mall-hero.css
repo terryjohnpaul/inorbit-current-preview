@@ -1,0 +1,52 @@
+.headerBlock[data-v-9a2f8b06] {
+  height: 100dvh;
+  isolation: isolate;
+  background: #e9e6de;
+}
+.headerBlock__mallImage {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.headerBlock__content[data-v-9a2f8b06] {
+  bottom: 0;
+}
+@media (max-aspect-ratio: 4/5) {
+  .headerBlock__mallImage {
+    object-position: 43% center;
+  }
+}
+@media (min-width: 1026px) {
+  .heroBlock__top[data-v-17c2e66f] {
+    top: 7.25rem;
+  }
+}
+
+.inorbit-camera-frame {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.inorbit-camera-scrub .inorbit-hero-lockup {
+  transform: none !important;
+  opacity: var(--camera-copy-opacity, 1) !important;
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .inorbit-camera-frame { object-position: 43% center; }
+}
+
+.inorbit-camera-scrub .inorbit-hero-visual::after {
+  opacity: var(--camera-scrim-opacity, 1);
+}
